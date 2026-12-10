@@ -33,8 +33,12 @@ def test_rc_badchar():
 
 
 def test_validate_and_stringify_good():
-    _validate_and_stringify_seq("A", 1)
-    _validate_and_stringify_seq("CTG", 2)
+    assert _validate_and_stringify_seq("A", 1) == "A"
+    assert _validate_and_stringify_seq("CTG", 2) == "CTG"
+
+
+def test_validate_and_stringify_lowercase_ok():
+    assert _validate_and_stringify_seq("cTg", 2) == "CTG"
 
 
 def test_validate_and_stringify_badlen():

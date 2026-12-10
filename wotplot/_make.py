@@ -32,8 +32,11 @@ def rc(seq):
 def _validate_and_stringify_seq(seq, k):
     if len(seq) < k:
         raise ValueError(f"Input sequence must have length \u2265 k = {k:,}")
-    strseq = str(seq)
-    for c in strseq:
+    if type(seq) is not str:
+        seq = str(seq)
+    # allow lowercase nucleotides
+    seq = seq.upper()
+    for c in seq:
         # We cooould get fancy and allow e.g. Uracil, but then that raises the
         # silly question of what if a string contains both T and U??? It's
         # easiest to just mandate that we only take in A/C/G/T strings -- this
@@ -43,7 +46,7 @@ def _validate_and_stringify_seq(seq, k):
                 f"Input sequence contains character {c}; only DNA nucleotides "
                 "(A, C, G, T) are currently allowed."
             )
-    return str(seq)
+    return seq
 
 
 def _validate_k(k):
