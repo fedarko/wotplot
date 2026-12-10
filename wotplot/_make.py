@@ -508,13 +508,12 @@ def _make(s1, s2, k, yorder="BT", suff_only=False, verbose=False):
 
     Returns
     -------
-    (mat, ss1, ss2): (sparse matrix, str, str)
+    (mat, len1, len2): (sparse matrix, int, int)
         mat is the main result -- it is the sparse representation of the newly
         created dot plot matrix (the exact type varies depending on the version
         of SciPy installed).
 
-        ss1 and ss2 are versions of s1 and s2, respectively, converted to
-        strings.
+        len1 and len2 are the lengths of s1 and s2, respectively.
 
     Notes
     -----
@@ -592,4 +591,4 @@ def _make(s1, s2, k, yorder="BT", suff_only=False, verbose=False):
     _mlog("Creating sparse matrix from COO format inputs...")
     mat = smc((mat_vals, (mat_rows, mat_cols)), shape=mat_shape)
     _mlog("Done creating the matrix.")
-    return mat, s1, s2
+    return mat, len(s1), len(s2)

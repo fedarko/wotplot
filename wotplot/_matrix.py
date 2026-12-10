@@ -10,11 +10,11 @@ class DotPlotMatrix:
         Representation of the dot plot matrix. The exact type will depend on
         the version of SciPy installed.
 
-    s1 (str)
-        Sequence shown on the horizontal axis of the matrix.
+    len1 (str)
+        Length of the sequence shown on the horizontal axis of the matrix.
 
-    s2 (str)
-        Sequence shown on the vertical axis of the matrix.
+    len2 (str)
+        Length of the sequence shown on the vertical axis of the matrix.
 
     k (int)
         k-mer size.
@@ -80,7 +80,7 @@ class DotPlotMatrix:
         Bioinformatics Algorithms textbook
         (https://www.bioinformaticsalgorithms.org/) by Compeau & Pevzner.
         """
-        self.mat, self.s1, self.s2 = _make(
+        self.mat, self.len1, self.len2 = _make(
             s1, s2, k, yorder, suff_only, verbose
         )
         self.k = k

@@ -25,6 +25,10 @@ def test_make_simple_default():
             ]
         ),
     )
+    assert dpm.len1 == 5
+    assert dpm.len2 == 5
+    assert dpm.k == 2
+    assert dpm.yorder == "BT"
 
 
 def test_make_simple_suff_only():
@@ -40,6 +44,10 @@ def test_make_simple_suff_only():
             ]
         ),
     )
+    assert dpm.len1 == 5
+    assert dpm.len2 == 5
+    assert dpm.k == 2
+    assert dpm.yorder == "BT"
 
 
 def test_make_simple_yorder_TB():
@@ -55,6 +63,10 @@ def test_make_simple_yorder_TB():
             ]
         ),
     )
+    assert dpm.len1 == 5
+    assert dpm.len2 == 5
+    assert dpm.k == 2
+    assert dpm.yorder == "TB"
 
 
 def test_make_simple_yorder_TB_suff_only():
@@ -70,6 +82,10 @@ def test_make_simple_yorder_TB_suff_only():
             ]
         ),
     )
+    assert dpm.len1 == 5
+    assert dpm.len2 == 5
+    assert dpm.k == 2
+    assert dpm.yorder == "TB"
 
 
 def test_make_simple_acct():
@@ -87,6 +103,10 @@ def test_make_simple_acct():
             ]
         ),
     )
+    assert dpm.len1 == 4
+    assert dpm.len2 == 4
+    assert dpm.k == 1
+    assert dpm.yorder == "BT"
 
 
 def test_make_simple_acct_ggggg():
@@ -105,6 +125,10 @@ def test_make_simple_acct_ggggg():
             ]
         ),
     )
+    assert dpm.len1 == 4
+    assert dpm.len2 == 5
+    assert dpm.k == 1
+    assert dpm.yorder == "BT"
 
 
 def test_make_palindrome():
@@ -121,6 +145,10 @@ def test_make_palindrome():
             ]
         ),
     )
+    assert dpm.len1 == 8
+    assert dpm.len2 == 7
+    assert dpm.k == 6
+    assert dpm.yorder == "BT"
 
 
 def test_make_palindrome_suff_only():
@@ -137,6 +165,10 @@ def test_make_palindrome_suff_only():
             ]
         ),
     )
+    assert dpm.len1 == 8
+    assert dpm.len2 == 7
+    assert dpm.k == 6
+    assert dpm.yorder == "BT"
 
 
 def test_make_fancy():
@@ -176,6 +208,10 @@ def test_make_fancy():
         entries = [int(v) for v in row.split()]
         expm.append(entries)
     assert np.array_equal(dpm.mat.toarray(), np.array(expm))
+    assert dpm.len1 == 21
+    assert dpm.len2 == 21
+    assert dpm.k == 2
+    assert dpm.yorder == "BT"
 
 
 def test_make_bad_chars():
@@ -227,6 +263,10 @@ def test_make_suff_only_self_dotplot_reuse_suffixarray(capsys):
         "s1 and s2 are equal, so reusing s1's suffix array for s2..."
         in capsys.readouterr().out
     )
+    assert m.len1 == 4
+    assert m.len2 == 4
+    assert m.k == 1
+    assert m.yorder == "BT"
 
 
 def test_make_suff_only_nonself_dotplot_dont_reuse_suffixarray(capsys):
@@ -254,3 +294,7 @@ def test_make_suff_only_nonself_dotplot_dont_reuse_suffixarray(capsys):
         "s1 and s2 are equal, so reusing s1's suffix array for s2..."
         not in capsys.readouterr().out
     )
+    assert m.len1 == 4
+    assert m.len2 == 5
+    assert m.k == 1
+    assert m.yorder == "BT"
