@@ -3,7 +3,8 @@
 <a href="https://github.com/fedarko/wotplot/actions/workflows/main.yml"><img src="https://github.com/fedarko/wotplot/actions/workflows/main.yml/badge.svg" alt="wotplot CI" /></a>
 <a href="https://codecov.io/gh/fedarko/wotplot"><img src="https://codecov.io/gh/fedarko/wotplot/branch/main/graph/badge.svg" alt="Code Coverage" /></a>
 <a href="https://doi.org/10.5281/zenodo.8320559"><img src="https://zenodo.org/badge/670484537.svg" alt="DOI"></a>
-<a href="https://pypi.org/project/wotplot"><img src="https://img.shields.io/pypi/v/wotplot?color=006dad" alt="PyPI" /></a>
+<a href="https://pypi.org/project/wotplot"><img src="https://img.shields.io/pypi/v/wotplot?color=0073b7&labelColor=003d63" alt="PyPI" /></a>
+<a href="https://anaconda.org/bioconda/wotplot"><img src="https://img.shields.io/conda/vn/bioconda/wotplot.svg?color=3eb049&labelColor=005500" alt="bioconda" /></a>
 <!-- ^ yoinked from pyfastg's github README -->
 
 wotplot is a small Python library for creating and visualizing
