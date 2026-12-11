@@ -53,6 +53,7 @@ def test_validate_and_stringify_nonstr():
 
         def __len__(self):
             return len(self.s)
+
     assert _validate_and_stringify_seq(EvilSeq("AcgTTTaAA"), 1) == "ACGTTTAAA"
 
 
