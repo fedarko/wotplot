@@ -137,7 +137,7 @@ each of the input strings, then iterates through these suffix arrays simultaneou
 identify shared _k_-mers. The iterating-through-suffix-arrays part of this method (aka
 the stuff that I wrote) is relatively simple, and could probably be made much more efficient.
 
-More recently, I switched to using
+More recently (_as of December 2024_), I switched to using
 [`pydivsufsort.common_substrings()`](https://github.com/louisabraham/pydivsufsort/issues/42)
 as the default method for identifying shared _k_-mers. It's much faster than the "suff-only"
 method -- for example, computing the dot plot of the _E. coli_ example shown above takes
