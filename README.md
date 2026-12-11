@@ -84,10 +84,18 @@ Please see [this Jupyter Notebook](https://nbviewer.org/github/fedarko/wotplot/b
 ## 3. Installation
 
 wotplot supports Python ≥ 3.6. You can install it and its dependencies using
-[pip](https://pip.pypa.io):
+[pip](https://pip.pypa.io) or [conda](https://conda.io/)/[mamba](https://mamba.readthedocs.io/):
+
+### 3.1. Using pip
 
 ```bash
 pip install wotplot
+```
+
+### 3.2. Using conda / mamba
+
+```bash
+mamba install -c bioconda wotplot
 ```
 
 ## 4. Performance
