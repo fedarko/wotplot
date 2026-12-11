@@ -37,6 +37,25 @@ def test_validate_and_stringify_good():
     assert _validate_and_stringify_seq("CTG", 2) == "CTG"
 
 
+def test_validate_and_stringify_nonstr():
+    # just testing that one branch of code that calls str(seq) if type(seq)
+    # is not str...
+    # in practice, that check is done in order to make sure that if the user
+    # passes in a BioPython / Pyfastx / etc sequence then it is handled as
+    # a normal string. Um, but I don't want to depend on one of those libraries
+    # for these tests, so I'm just gonna mock this up
+    class EvilSeq:
+        def __init__(self, s):
+            self.s = s
+
+        def __str__(self):
+            return self.s
+
+        def __len__(self):
+            return len(self.s)
+    assert _validate_and_stringify_seq(EvilSeq("AcgTTTaAA"), 1) == "ACGTTTAAA"
+
+
 def test_validate_and_stringify_lowercase_ok():
     assert _validate_and_stringify_seq("cTg", 2) == "CTG"
 
