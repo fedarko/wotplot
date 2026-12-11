@@ -162,3 +162,4 @@ cython_debug/
 scrap/
 docs/data/
 *.fxi
+.DS_Store
